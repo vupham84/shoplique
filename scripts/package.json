@@ -1,0 +1,36 @@
+{
+  "name": "@amblqiue/bbrc-scripts",
+  "version": "1.0.0",
+  "author": "Amblique <shopify@amblique.com> (https://amblique.com)",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "amblique": "tsx amblique.ts",
+    "shopify": "shopify",
+    "tsx": "tsx",
+    "theme:backup:horizon": "npm run --silent amblique theme backup -- --store shoplique-horizon"
+  },
+  "dependencies": {
+    "@shopify/cli": "^3.78.0",
+    "chalk": "^4.1.0",
+    "dotenv": "^16.5.0",
+    "glob": "^11.0.1",
+    "tsx": "^4.19.3",
+    "yargs": "^17.7.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.1",
+    "@types/yargs": "^17.0.33"
+  },
+  "shopify": {
+    "stores": [
+      {
+        "id": "94467850543",
+        "handle": "shoplique-horizon",
+        "alias": "shoplique-horizon",
+        "name": "Shoplique Horizon",
+        "theme": "horizon"
+      }
+    ]
+  }
+}

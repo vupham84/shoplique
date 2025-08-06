@@ -1,0 +1,21 @@
+# Shopify generated
+.build-lock
+.build.lock
+.shopify
+.shopify.lock
+build
+dist
+generated
+node_modules
+
+# Development environment
+.env
+.env.*
+*.log
+*.zip
+**/.vscode/*
+
+# Except:
+!.env.dist
+!.env.*.dist
+!**/.vscode/ws.code-workspace

@@ -1,0 +1,38 @@
+image: node:20
+
+options:
+  max-time: 5
+
+clone:
+  depth: full
+
+definitions:
+  caches:
+    scripts: ./scripts/node_modules
+
+pipelines:
+  custom:
+    Development:
+      - variables:
+          - name: STORE_1
+            default: "Shoplique Horizon"
+            allowed-values: ["None", "Shoplique Horizon"]
+
+          - name: VERIFY
+            default: "Yes"
+            allowed-values: ["Yes", "No"]
+
+          - name: BUILD_VERSION
+            default: "v1.0.0"
+
+      - step:
+          name: Deploy to Development
+          deployment: Development
+          caches: [scripts]
+          script:
+            - ": ${BUILD_VERSION:=$BITBUCKET_BRANCH}"
+            - '[[ $VERIFY = "Yes" ]] && VERIFY=true || VERIFY=false'
+
+            - cd ./scripts
+            - npm install
+            - npm run amblique theme deploy -- --store "$STORE_1" --theme "$BUILD_VERSION" --verify "$VERIFY" --merge

@@ -1,0 +1,26 @@
+{
+  "autoFormat": "onSave",
+  "bracketSpacing": false,
+  "exclude": ["build", "node_modules"],
+  "formatExports": false,
+  "groupRules": [
+    {"subGroups": ["^node:", "^react", "prop-types", {}], "importType": false},
+    {"regex": "^@(?!(shopify|amblique))", "importType": false},
+    {"regex": "^@shopify/", "importType": false},
+    {"regex": "^@amblique/", "importType": false},
+    {"regex": "^(app|\\.)", "importType": false},
+    {"flags": "scripts", "importType": true}
+  ],
+  "hasSemicolon": true,
+  "keepUnused": [".*"],
+  "maxLineLength": 160,
+  "quoteMark": "single",
+  "sortImportsBy": "paths",
+  "wrappingStyle": {
+    "maxBindingNamesPerLine": 5,
+    "maxDefaultAndBindingNamesPerLine": 5,
+    "maxExportNamesPerLine": 10,
+    "maxNamesPerWrappedLine": 10,
+    "ignoreComments": false
+  }
+}
